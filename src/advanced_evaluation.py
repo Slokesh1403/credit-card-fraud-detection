@@ -1,15 +1,15 @@
 
-import pandas as pd
-import joblib
-import matplotlib.pyplot as plt
-import seaborn as sns
 import os
 
+import joblib
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
 from sklearn.metrics import (
+    average_precision_score,
+    classification_report,
     confusion_matrix,
     precision_recall_curve,
-    average_precision_score,
-    classification_report
 )
 
 # Load test data

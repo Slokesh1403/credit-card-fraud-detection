@@ -1,9 +1,8 @@
 
-import pandas as pd
 import joblib
 import matplotlib.pyplot as plt
+import pandas as pd
 import seaborn as sns
-
 from sklearn.metrics import confusion_matrix
 
 X_test = pd.read_csv("data/processed/X_test.csv")

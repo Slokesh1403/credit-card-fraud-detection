@@ -1,16 +1,16 @@
 
-import streamlit as st
-import pandas as pd
-import joblib
-import plotly.express as px
 import os
 
+import joblib
+import pandas as pd
+import plotly.express as px
+import streamlit as st
 from sklearn.metrics import (
     accuracy_score,
+    classification_report,
+    f1_score,
     precision_score,
     recall_score,
-    f1_score,
-    classification_report
 )
 
 st.set_page_config(

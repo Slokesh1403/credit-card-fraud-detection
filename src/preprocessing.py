@@ -1,9 +1,10 @@
 
+import os
+
+import joblib
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
-import os
-import joblib
 
 # Load dataset
 df = pd.read_csv("data/creditcard.csv")

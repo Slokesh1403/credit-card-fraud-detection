@@ -1,6 +1,6 @@
 
-import pandas as pd
 import matplotlib.pyplot as plt
+import pandas as pd
 import seaborn as sns
 
 # Load dataset
@@ -10,6 +10,7 @@ sns.set_theme(style="whitegrid")
 
 # Create output folder
 import os
+
 os.makedirs("reports", exist_ok=True)
 
 # 1. Transaction distribution

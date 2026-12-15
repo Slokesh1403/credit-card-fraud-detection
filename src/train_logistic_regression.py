@@ -1,16 +1,16 @@
 
-import pandas as pd
-import joblib
 import os
 
+import joblib
+import pandas as pd
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
+    classification_report,
+    confusion_matrix,
+    f1_score,
     precision_score,
     recall_score,
-    f1_score,
-    classification_report,
-    confusion_matrix
 )
 
 # Load balanced training data

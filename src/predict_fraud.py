@@ -1,6 +1,6 @@
 
-import pandas as pd
 import joblib
+import pandas as pd
 
 # Load saved model and scaler
 model = joblib.load("models/random_forest.pkl")
