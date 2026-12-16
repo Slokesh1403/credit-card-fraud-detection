@@ -1,196 +1,93 @@
 # 💳 Credit Card Fraud Detection System
 
-A Machine Learning-based application that detects potentially fraudulent credit card transactions using Python, Scikit-learn and Streamlit.
+**A machine learning system that detects fraudulent credit card transactions using Logistic Regression and Random Forest, with an interactive Streamlit dashboard for prediction and model evaluation.**
 
-## 🚀 Project Overview
+<!--
+ADD SCREENSHOTS HERE (most important part of the README).
+1. Create the folder docs/screenshots/ in your repo.
+2. Save screenshots of: the dashboard, a fraud prediction result, the model evaluation page.
+3. Delete this comment and uncomment the lines below.
 
-Credit card fraud is a major challenge in digital payments. This project uses machine learning algorithms to classify transactions as legitimate or fraudulent.
+## 📸 Demo
 
-It includes data preprocessing, handling imbalanced datasets, model training, evaluation and an interactive dashboard for fraud prediction.
+![Dashboard](docs/screenshots/dashboard.png)
+![Prediction](docs/screenshots/prediction.png)
+![Model evaluation](docs/screenshots/evaluation.png)
+-->
 
-## ✨ Key Features
+## 🎯 Problem
 
-- Exploratory Data Analysis (EDA)
-- Data cleaning and preprocessing
-- Feature scaling using StandardScaler
-- Imbalanced data handling using SMOTE
-- Logistic Regression model
-- Random Forest model
-- Model performance comparison
-- Confusion matrix and evaluation metrics
-- Fraud prediction using transaction CSV uploads
-- Interactive Streamlit dashboard
-- Automated testing using Pytest
+Fraudulent transactions are very rare compared with genuine ones, so a model can reach high accuracy by predicting "not fraud" every time. This project handles that **class imbalance** and evaluates models with metrics that matter for fraud detection (precision, recall and F1), not accuracy alone.
 
-## 🛠️ Technologies Used
+## 🚀 Features
 
-| Category | Technologies |
-|---|---|
-| Programming | Python |
-| Data Analysis | NumPy, Pandas |
-| Machine Learning | Scikit-learn |
-| Imbalanced Data | SMOTE, imbalanced-learn |
-| Visualization | Matplotlib, Seaborn, Plotly |
-| Dashboard | Streamlit |
-| Model Saving | Joblib |
-| Testing | Pytest |
+- Trains and compares **Logistic Regression** and **Random Forest** classifiers
+- Uses **SMOTE** to balance the imbalanced dataset
+- Evaluates models with accuracy, precision, recall, F1-score and a confusion matrix
+- Interactive **Streamlit dashboard** for fraud prediction and model evaluation
 
-## 📊 Machine Learning Models
+## 🧠 How It Works
 
-**1. Logistic Regression**
-- Used as a baseline classification model.
-- Trained using SMOTE-balanced training data.
+1. **Load** the transaction dataset.
+2. **Preprocess** the data (`[describe any scaling or cleaning you did]`).
+3. **Split** into training and test sets.
+4. **Balance** the training data with SMOTE.
+5. **Train** Logistic Regression and Random Forest models.
+6. **Evaluate** both models on the test set and compare the results.
+7. **Predict** on new transactions through the Streamlit dashboard.
 
-**2. Random Forest**
-- Uses multiple decision trees for classification.
-- Used for the final fraud prediction application.
+## 📊 Dataset
 
-## 📁 Project Structure
+`[Dataset name and source, e.g. link to the Kaggle page]`
+`[Number of transactions and fraud percentage, if you know them]`
 
-```text
-credit-card-fraud-detection/
-│
-├── dashboard/
-│   └── app.py
-│
-├── data/
-│   ├── creditcard.csv
-│   └── processed/
-│
-├── models/
-│   ├── random_forest.pkl
-│   ├── logistic_regression.pkl
-│   └── scaler.pkl
-│
-├── reports/
-│   ├── model_comparison.csv
-│   ├── model_comparison.png
-│   └── confusion_matrix.png
-│
-├── src/
-│   └── src/
-│
-├── tests/
-│   └── test_model.py
-│
-├── .gitignore
-└── requirements.txt
-```
+## 📈 Results
 
-## 📥 Dataset
+| Model               | Accuracy | Precision | Recall | F1-score |
+| ------------------- | -------- | --------- | ------ | -------- |
+| Logistic Regression | `[ ]`    | `[ ]`     | `[ ]`  | `[ ]`    |
+| Random Forest       | `[ ]`    | `[ ]`     | `[ ]`  | `[ ]`    |
 
-Dataset: [Credit Card Fraud Detection – Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
+`[One sentence on which model performed better and why. Add your confusion matrix image here.]`
 
-The dataset contains anonymized transaction features:
+> Tip: for fraud detection, recall and F1 on the fraud class matter more than accuracy. Fill in these numbers from your notebook or dashboard output.
 
-- Time
-- V1 to V28
-- Amount
-- Class
+## 🛠️ Tech Stack
 
-**Target variable:**
-- `0` – Legitimate transaction
-- `1` – Fraudulent transaction
+| Category         | Technologies                |
+| ---------------- | --------------------------- |
+| Language         | Python                      |
+| Machine Learning | Scikit-learn                |
+| Imbalanced Data  | SMOTE (imbalanced-learn)    |
+| Dashboard        | Streamlit                   |
+| Data Handling    | `[Pandas, NumPy, etc.]`     |
 
-Download `creditcard.csv` from Kaggle and place it inside the `data/` folder.
-
-## ⚙️ Installation and Setup
-
-**1. Clone the repository**
+## ⚙️ Installation and Run
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/credit-card-fraud-detection.git
-```
-
-**2. Navigate to the project**
-
-```bash
+git clone https://github.com/Slokesh1403/credit-card-fraud-detection.git
 cd credit-card-fraud-detection
-```
 
-**3. Create a virtual environment**
-
-```bash
 python -m venv venv
-```
+venv\Scripts\activate        # Windows
+# source venv/bin/activate   # macOS / Linux
 
-**4. Activate the environment (Windows)**
-
-```bash
-venv\Scripts\activate
-```
-
-**5. Install dependencies**
-
-```bash
 pip install -r requirements.txt
+
+streamlit run [your_app_file].py
 ```
 
-**6. Run the application**
-
-```bash
-python -m streamlit run dashboard/app.py
-```
-
-Make sure the dataset and trained model files are available in their required folders before running the application.
-
-## 📈 Model Evaluation
-
-The project evaluates models using:
-
-- Accuracy
-- Precision
-- Recall
-- F1 Score
-- ROC-AUC
-
-The confusion matrix helps identify correctly and incorrectly classified transactions.
-
-## 🖥️ Dashboard Pages
-
-1. **Dashboard** – Transaction statistics and overview.
-2. **Fraud Prediction** – Upload transaction CSV files and predict fraud.
-3. **Dataset Analysis** – Explore transaction data.
-4. **Model Performance** – Evaluate the Random Forest model.
-5. **Model Comparison** – Compare Logistic Regression and Random Forest.
-
-## 🧪 Testing
-
-Run automated tests using:
-
-```bash
-python -m pytest tests -v
-```
-
-## 🎯 Learning Outcomes
-
-- Understanding machine learning classification.
-- Working with imbalanced datasets.
-- Applying SMOTE to training data.
-- Training and evaluating classification models.
-- Saving and loading trained models using Joblib.
-- Building interactive applications using Streamlit.
-- Writing basic automated tests using Pytest.
+Replace `[your_app_file].py` with your Streamlit file name, and make sure `requirements.txt` exists in the repo.
 
 ## 🔮 Future Improvements
 
-- Real-time transaction monitoring.
-- Improved fraud detection models.
-- More advanced feature engineering.
-- Model performance optimization.
-- Deployment as a web application.
+- Try more models, such as XGBoost
+- Tune hyperparameters with cross-validation
+- Deploy the dashboard online with a public demo link
 
-## 👨‍💻 Author
+## 👨‍💻 Developer
 
-**Lokesh S**
+**Lokesh S** – B.E. Electrical and Electronics Engineering, building machine learning and Generative AI applications with Python.
 
-B.E. – Electrical and Electronics Engineering
-
-GitHub: https://github.com/Slokesh1403
-
-LinkedIn: https://www.linkedin.com/in/slokesh4677/
-
----
-
-This project is developed for educational and portfolio purposes. Predictions should not be treated as a production-grade financial fraud decision system.# credit-card-fraud-detection
-# credit-card-fraud-detection
+- GitHub: [Slokesh1403](https://github.com/Slokesh1403)
+- LinkedIn: [slokesh4677](https://www.linkedin.com/in/slokesh4677/)
